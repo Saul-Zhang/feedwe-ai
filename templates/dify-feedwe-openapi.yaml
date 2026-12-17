@@ -1,0 +1,169 @@
+openapi: 3.1.0
+info:
+  title: FeedWe 跨平台内容监控 API
+  description: >-
+    用于 Dify 自定义工具（Custom Tool）一键导入。支持 AI Agent 查询 FeedWe 监控的
+    6 大平台（微信公众号、小红书、X、微博、抖音、微信视频号）来源、最新内容流及公众号完整正文。
+  version: 1.0.0
+servers:
+  - url: https://feedwe.top
+    description: FeedWe Production API
+components:
+  securitySchemes:
+    FeedWeApiKey:
+      type: apiKey
+      in: header
+      name: x-api-key
+security:
+  - FeedWeApiKey: []
+paths:
+  /api/v1/sources:
+    get:
+      operationId: listFeedWeSources
+      summary: 获取跨 6 平台已订阅监控来源列表
+      description: 列出当前账号在 FeedWe 中监控的所有跨平台信息源与自定义分组名称。
+      parameters:
+        - name: platform
+          in: query
+          required: false
+          description: 平台筛选，多个用英文逗号分隔：WECHAT,XIAOHONGSHU,X,WEIBO,DOUYIN,WECHAT_CHANNEL
+          schema:
+            type: string
+        - name: group
+          in: query
+          required: false
+          description: 按自定义分组名称筛选，如 AI资讯
+          schema:
+            type: string
+        - name: includeInactive
+          in: query
+          required: false
+          description: 传 1 时包含已暂停的订阅
+          schema:
+            type: string
+            enum: ["0", "1"]
+      responses:
+        "200":
+          description: 成功返回已订阅来源与分组列表
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  groups:
+                    type: array
+                    items:
+                      type: string
+                  sources:
+                    type: array
+                    items:
+                      type: object
+  /api/v1/contents:
+    get:
+      operationId: getFeedWeContents
+      summary: 拉取跨 6 平台最新监控内容
+      description: 按发布时间倒序返回已监控账号的最新内容，支持按平台、分组、关键词、时间与游标筛选。
+      parameters:
+        - name: platform
+          in: query
+          required: false
+          description: 平台筛选，多个用逗号分隔：WECHAT,XIAOHONGSHU,X,WEIBO,DOUYIN,WECHAT_CHANNEL
+          schema:
+            type: string
+        - name: group
+          in: query
+          required: false
+          description: 按自定义分组筛选
+          schema:
+            type: string
+        - name: sourceId
+          in: query
+          required: false
+          description: 按来源 sourceId 筛选，多个用逗号分隔
+          schema:
+            type: string
+        - name: q
+          in: query
+          required: false
+          description: 按标题、摘要或正文关键词模糊搜索
+          schema:
+            type: string
+        - name: since
+          in: query
+          required: false
+          description: 起始发布时间，支持 YYYY-MM-DD（北京时间 00:00）或 ISO 8601
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          description: 返回条数，默认 20，最大 50
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+        - name: cursor
+          in: query
+          required: false
+          description: 分页游标，传入上一次响应中的 nextCursor
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功返回跨平台内容列表
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  hasMore:
+                    type: boolean
+                  nextCursor:
+                    type: string
+                    nullable: true
+                  items:
+                    type: array
+                    items:
+                      type: object
+  /api/v1/articles/detail:
+    get:
+      operationId: getWechatArticleDetail
+      summary: 获取单篇微信公众号文章完整正文
+      description: 按文章 id 或 url 拉取微信公众号文章清洗后的完整 HTML 正文。
+      parameters:
+        - name: id
+          in: query
+          required: false
+          description: 文章 ID（来自 getFeedWeContents 返回的 item.id）
+          schema:
+            type: string
+        - name: url
+          in: query
+          required: false
+          description: 微信公众号文章 URL
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功返回文章元数据与清洗后的 HTML 正文
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  title:
+                    type: string
+                  url:
+                    type: string
+                  accountName:
+                    type: string
+                  publishDate:
+                    type: string
+                  html:
+                    type: string

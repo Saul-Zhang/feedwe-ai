@@ -1,0 +1,61 @@
+{
+  "name": "feedwe-mcp-server",
+  "version": "0.1.0",
+  "mcpName": "io.github.Saul-Zhang/feedwe-mcp-server",
+  "description": "Official Model Context Protocol (MCP) server for FeedWe — query 6 Chinese & global content platforms (WeChat Official Accounts, Xiaohongshu/RedNote, X/Twitter, Weibo, Douyin, WeChat Channels) from Claude, Cursor, Windsurf, Codex, and AI agents.",
+  "type": "module",
+  "license": "MIT",
+  "author": "FeedWe <https://feedwe.top>",
+  "homepage": "https://feedwe.top/ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Saul-Zhang/feedwe-ai.git",
+    "directory": "packages/feedwe-mcp-server"
+  },
+  "bugs": {
+    "url": "https://github.com/Saul-Zhang/feedwe-ai/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "feedwe",
+    "wechat",
+    "wechat-official-account",
+    "xiaohongshu",
+    "rednote",
+    "weibo",
+    "douyin",
+    "wechat-channels",
+    "twitter",
+    "x",
+    "chinese-social-media",
+    "daily-briefing",
+    "competitor-monitoring",
+    "rss",
+    "ai-agent"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "feedwe-mcp-server": "./bin/feedwe-mcp-server.mjs"
+  },
+  "exports": {
+    ".": "./src/mcp-server.mjs",
+    "./client": "./src/feedwe-client.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "scripts": {
+    "start": "node ./bin/feedwe-mcp-server.mjs"
+  }
+}

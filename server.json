@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Saul-Zhang/feedwe-mcp-server",
+  "title": "FeedWe — Cross-Platform Social & WeChat Feed Intelligence",
+  "description": "Read-only MCP server for querying and summarizing monitored feeds across 6 platforms (WeChat Official Accounts, Xiaohongshu/RedNote, X/Twitter, Weibo, Douyin, WeChat Channels) via FeedWe.",
+  "websiteUrl": "https://feedwe.top/ai",
+  "repository": {
+    "url": "https://github.com/Saul-Zhang/feedwe-ai",
+    "source": "github",
+    "subfolder": "packages/feedwe-mcp-server"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "feedwe-mcp-server",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "FEEDWE_API_KEY",
+          "description": "Personal FeedWe API key generated at https://feedwe.top/api-keys (3-day free trial included on signup).",
+          "isRequired": true,
+          "format": "string",
+          "isSecret": true
+        },
+        {
+          "name": "FEEDWE_BASE_URL",
+          "description": "Optional custom FeedWe base URL for self-hosted deployments (default: https://feedwe.top).",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

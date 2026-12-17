@@ -1,0 +1,192 @@
+{
+  "name": "FeedWe 跨 6 平台每日 AI 情报晨报",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 8 * * *"
+            }
+          ]
+        }
+      },
+      "id": "feedwe-schedule-trigger",
+      "name": "每日 08:30 定时触发",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://feedwe.top/api/v1/contents",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "50"
+            },
+            {
+              "name": "since",
+              "value": "={{ new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString() }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $env.FEEDWE_API_KEY || 'REPLACE_WITH_YOUR_FEEDWE_API_KEY' }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "feedwe-fetch-contents",
+      "name": "拉取最近 24h 跨平台内容",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $input.first().json;\nconst items = Array.isArray(payload.items) ? payload.items : [];\nif (items.length === 0) {\n  return [{ json: { skip: true, count: 0, promptText: '' } }];\n}\n\nconst platformLabels = {\n  WECHAT: '微信公众号',\n  XIAOHONGSHU: '小红书',\n  X: 'X',\n  WEIBO: '微博',\n  DOUYIN: '抖音',\n  WECHAT_CHANNEL: '微信视频号',\n};\n\nconst lines = items.map((item, idx) => {\n  const platform = platformLabels[item.platform] || item.platform;\n  const group = item.source?.groupName ? ` [${item.source.groupName}]` : '';\n  const body = (item.body || item.summary || '').replace(/\\s+/g, ' ').trim().slice(0, 220);\n  return `${idx + 1}. (${platform}·${item.source?.name || '未知'}${group}) ${item.title}\\n   时间: ${item.publishedAtBeijing}\\n   链接: ${item.url}${body ? `\\n   摘要: ${body}` : ''}`;\n});\n\nreturn [{\n  json: {\n    skip: false,\n    count: items.length,\n    promptText: lines.join('\\n\\n'),\n  },\n}];"
+      },
+      "id": "feedwe-format-digest",
+      "name": "按平台与分组整理资料包",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.skip }}",
+              "value2": false
+            }
+          ]
+        }
+      },
+      "id": "feedwe-has-items",
+      "name": "有新内容时继续",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [940, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.OPENAI_BASE_URL || 'https://api.openai.com/v1' }}/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.OPENAI_API_KEY || 'REPLACE_WITH_YOUR_LLM_KEY' }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $env.OPENAI_MODEL || 'gpt-4o-mini', temperature: 0.3, messages: [{ role: 'system', content: '你是一名资深行业情报分析师。请把用户提供的跨平台监控条目合并去重，输出一份简明中文每日晨报，包含：【今日 Top 3 核心信号】、【分主题速览】、【原文链接】。' }, { role: 'user', content: '以下是过去 24 小时从 FeedWe 采集的 ' + $json.count + ' 条更新：\\n\\n' + $json.promptText }] }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "feedwe-llm-summarize",
+      "name": "LLM 生成每日晨报",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1180, 240]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PUSH_WEBHOOK_URL || 'REPLACE_WITH_YOUR_FEISHU_OR_WEWORK_WEBHOOK' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ msg_type: 'text', content: { text: 'FeedWe 每日情报晨报\\n\\n' + ($json.choices?.[0]?.message?.content || '生成失败') } }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "feedwe-push-webhook",
+      "name": "推送到飞书 / 企微 Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1420, 240]
+    }
+  ],
+  "connections": {
+    "每日 08:30 定时触发": {
+      "main": [
+        [
+          {
+            "node": "拉取最近 24h 跨平台内容",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "拉取最近 24h 跨平台内容": {
+      "main": [
+        [
+          {
+            "node": "按平台与分组整理资料包",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "按平台与分组整理资料包": {
+      "main": [
+        [
+          {
+            "node": "有新内容时继续",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "有新内容时继续": {
+      "main": [
+        [
+          {
+            "node": "LLM 生成每日晨报",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM 生成每日晨报": {
+      "main": [
+        [
+          {
+            "node": "推送到飞书 / 企微 Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "Asia/Shanghai"
+  }
+}
