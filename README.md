@@ -1,9 +1,9 @@
-# FeedWe AI — MCP Server, Agent Skill & Workflow Templates
+# FeedWe 公众号/小红书/抖音/微博/Twitter/视频号全网内容实时监控 — MCP Server & Agent Skill
 
 [![npm version](https://img.shields.io/npm/v/feedwe-mcp-server.svg)](https://www.npmjs.com/package/feedwe-mcp-server)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-Official open-source AI integration bundle for **[FeedWe](https://feedwe.top)** — connect Claude, Cursor, Windsurf, Codex, OpenClaw, Trae, Dify, Coze, and n8n to your real-time monitored feeds across **6 Chinese & global platforms**:
+Official open-source AI integration bundle for **[FeedWe](https://feedwe.top)** — connect Claude, Cursor, Windsurf, Codex, OpenClaw, Qoder, WorkBuddy, Trae, Dify, Coze, and n8n to your real-time monitored feeds across **WeChat Official Accounts, Xiaohongshu (RedNote), Douyin, Weibo, Twitter (X), WeChat Channels**, and more platforms (continuously expanding):
 
 - **WeChat Official Accounts (微信公众号)** — including on-demand full-text article extraction
 - **Xiaohongshu / RedNote (小红书)**
@@ -73,7 +73,7 @@ You can also visit **[feedwe.top/ai](https://feedwe.top/ai)** for one-prompt aut
 
 ## 3. 中文简介
 
-**FeedWe** 是一款跨 6 平台内容监控与情报聚合工具（支持 **微信公众号、小红书、X、微博、抖音、微信视频号**）。本公开仓库提供官方零依赖 **MCP Server**、标准 **Agent Skill (`SKILL.md`)** 以及 **Dify / 扣子 OpenAPI** 和 **n8n 每日晨报工作流模板**。
+**FeedWe 公众号/小红书/抖音/微博/Twitter/视频号全网内容实时监控** 是一款全网多平台内容监控与情报聚合工具（持续接入更多平台）。本公开仓库提供官方零依赖 **MCP Server**、标准 **Agent Skill (`SKILL.md`)** 以及 **Dify / 扣子 / TRAE 轻量版 OpenAPI** 和 **n8n 每日晨报工作流模板**。
 
 - 所有接口均为**只读**请求，仅访问 `https://feedwe.top`，零第三方运行依赖（Node.js 18+ 原生 `fetch`）。
 - 前往 [https://feedwe.top/api-keys](https://feedwe.top/api-keys) 注册即可领取 **3 天免费试用**并生成 API Key。

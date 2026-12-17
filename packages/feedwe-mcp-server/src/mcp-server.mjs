@@ -14,7 +14,7 @@ export const TOOL_DEFINITIONS = [
   {
     name: 'list_sources',
     description:
-      '列出用户在 FeedWe 监控的跨 6 平台信息源（微信公众号、小红书/RedNote、X/Twitter、微博、抖音、微信视频号），包含自定义分组、监控状态与最近抓取时间。List monitored sources and custom groups across 6 platforms.',
+      '列出用户在 FeedWe 监控的全网多平台信息源（微信公众号、小红书/RedNote、抖音、微博、Twitter/X、微信视频号等，持续扩展中），包含自定义分组、监控状态与最近抓取时间。List monitored multi-platform sources and custom groups.',
     annotations: {
       title: 'List Monitored Sources',
       readOnlyHint: true,
@@ -43,7 +43,7 @@ export const TOOL_DEFINITIONS = [
   {
     name: 'get_latest_contents',
     description:
-      '拉取 FeedWe 跨 6 平台最新监控内容流（按发布时间倒序），支持按平台、分组、来源 ID、关键词、时间窗口与 cursor 翻页。Fetch latest monitored feeds across WeChat, Xiaohongshu, X, Weibo, Douyin, and WeChat Channels.',
+      '拉取 FeedWe 全网多平台最新监控内容流（按发布时间倒序），支持按平台、分组、来源 ID、关键词、时间窗口与 cursor 翻页。Fetch latest real-time monitored feeds across WeChat, Xiaohongshu, Douyin, Weibo, Twitter/X, WeChat Channels, and more.',
     annotations: {
       title: 'Get Latest Contents',
       readOnlyHint: true,
@@ -95,7 +95,7 @@ export const TOOL_DEFINITIONS = [
   {
     name: 'search_contents',
     description:
-      '在已监控的跨 6 平台内容中按关键词搜索标题、摘要与正文，可叠加平台、分组与时间范围过滤。Search monitored titles, summaries, and bodies by keyword.',
+      '在已监控的全网多平台内容中按关键词搜索标题、摘要与正文，可叠加平台、分组与时间范围过滤。Search monitored titles, summaries, and bodies by keyword.',
     annotations: {
       title: 'Search Monitored Contents',
       readOnlyHint: true,
@@ -420,7 +420,7 @@ export function createFeedweMcpHandler(options = {}) {
           },
           serverInfo: SERVER_INFO,
           instructions:
-            'FeedWe MCP Server provides read-only access to the user\'s monitored feeds across 6 platforms (WeChat Official Accounts, Xiaohongshu/RedNote, X/Twitter, Weibo, Douyin, WeChat Channels). Prefer build_digest_bundle for daily briefings or competitor summaries, and call get_wechat_article_detail only on demand for key WeChat articles.',
+            'FeedWe MCP Server provides read-only real-time access to the user\'s monitored feeds across multiple social & content platforms (WeChat Official Accounts, Xiaohongshu/RedNote, Douyin, Weibo, Twitter/X, WeChat Channels, and more). Prefer build_digest_bundle for daily briefings or competitor summaries, and call get_wechat_article_detail only on demand for key WeChat articles.',
         });
       }
       case 'ping':

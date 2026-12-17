@@ -1,10 +1,10 @@
-# feedwe-mcp-server
+# FeedWe 公众号/小红书/抖音/微博/Twitter/视频号全网内容实时监控 (`feedwe-mcp-server`)
 
 [![npm version](https://img.shields.io/npm/v/feedwe-mcp-server.svg)](https://www.npmjs.com/package/feedwe-mcp-server)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org/)
 
-Official **Model Context Protocol (MCP)** server for **[FeedWe](https://feedwe.top)** — give Claude, Cursor, Windsurf, Codex, Trae, and any MCP-compatible AI agent real-time, read-only access to your monitored creators across **6 Chinese & global content platforms**:
+Official **Model Context Protocol (MCP)** server for **[FeedWe](https://feedwe.top)** — give Claude, Cursor, Windsurf, Codex, Trae, and any MCP-compatible AI agent real-time, read-only access to your monitored creators across **WeChat Official Accounts, Xiaohongshu (RedNote), Douyin, Weibo, Twitter (X), WeChat Channels**, and more platforms (continuously expanding):
 
 - **WeChat Official Accounts (微信公众号)** — including on-demand full-text article fetching with clean HTML-to-text conversion
 - **Xiaohongshu / RedNote (小红书)**
@@ -95,7 +95,7 @@ Add to `claude_desktop_config.json`, `.cursor/mcp.json`, or your client's MCP co
 
 ## 中文说明
 
-[FeedWe](https://feedwe.top) 官方轻量 MCP（Model Context Protocol）服务器。**零外部运行依赖**，基于 Node.js 18+ 原生 `fetch`，所有工具均为只读操作（已标注 `readOnlyHint: true`），让 Claude Desktop、Claude Code、Cursor、Windsurf、Codex、Trae 等 AI 客户端直接读取你在 FeedWe 监控的 **6 大平台内容**：
+**[FeedWe](https://feedwe.top) 公众号/小红书/抖音/微博/Twitter/视频号全网内容实时监控** 官方轻量 MCP（Model Context Protocol）服务器。**零外部运行依赖**，基于 Node.js 18+ 原生 `fetch`，所有工具均为只读操作（已标注 `readOnlyHint: true`），让 Claude Desktop、Claude Code、Cursor、Windsurf、Codex、Trae 等 AI 客户端实时读取你在 FeedWe 监控的全网多平台创作者动态（持续扩展中）：
 
 - 微信公众号（支持按需拉取完整正文并自动转干净纯文本，节省 Token）
 - 小红书、X (Twitter)、微博、抖音、微信视频号
