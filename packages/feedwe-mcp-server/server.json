@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Saul-Zhang/feedwe-mcp-server",
   "title": "FeedWe — Cross-Platform Social & WeChat Feed Intelligence",
-  "description": "Read-only MCP server for querying and summarizing monitored feeds across 6 platforms (WeChat Official Accounts, Xiaohongshu/RedNote, X/Twitter, Weibo, Douyin, WeChat Channels) via FeedWe.",
+  "description": "Read-only MCP server for FeedWe: query WeChat, Xiaohongshu, X, Weibo, Douyin & Channels feeds.",
   "websiteUrl": "https://feedwe.top/ai",
   "repository": {
     "url": "https://github.com/Saul-Zhang/feedwe-ai",
