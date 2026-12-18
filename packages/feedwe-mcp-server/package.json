@@ -1,6 +1,6 @@
 {
   "name": "feedwe-mcp-server",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "mcpName": "io.github.Saul-Zhang/feedwe-mcp-server",
   "description": "Official Model Context Protocol (MCP) server for FeedWe — real-time multi-platform social & content monitoring (WeChat Official Accounts, Xiaohongshu/RedNote, Douyin, Weibo, Twitter/X, WeChat Channels, and more) for Claude, Cursor, Windsurf, Codex, and AI agents.",
   "type": "module",

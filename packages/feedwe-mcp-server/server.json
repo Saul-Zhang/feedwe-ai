@@ -9,12 +9,12 @@
     "source": "github",
     "subfolder": "packages/feedwe-mcp-server"
   },
-  "version": "0.1.0",
+  "version": "0.2.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "feedwe-mcp-server",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "transport": {
         "type": "stdio"
       },
@@ -32,6 +32,20 @@
           "isRequired": false,
           "format": "string",
           "isSecret": false
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://feedwe.top/api/mcp",
+      "headers": [
+        {
+          "name": "x-api-key",
+          "description": "Personal FeedWe API key from https://feedwe.top/api-keys (3-day free trial on signup). Alternatively pass Authorization: Bearer <key>.",
+          "isRequired": true,
+          "isSecret": true
         }
       ]
     }

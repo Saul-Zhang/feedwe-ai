@@ -12,7 +12,7 @@ license: MIT
 homepage: https://feedwe.top/ai
 metadata:
   author: FeedWe
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # FeedWe 公众号/小红书/抖音/微博/Twitter/视频号全网内容实时监控
@@ -34,20 +34,24 @@ metadata:
 内置脚本 `scripts/feedwe.mjs` 仅依赖 Node.js 18+ 原生 `fetch`，无需安装任何 npm 包：
 
 ```bash
+# 0. 检查 API Key 连通性与各平台活跃监控源统计（首次使用推荐）
+node scripts/feedwe.mjs status
+
 # 1. 查看已监控的多平台来源与自定义分组
 node scripts/feedwe.mjs sources [--platform WECHAT,X] [--group AI资讯]
 
-# 2. 一键打包最近 N 小时跨平台资料包（最适合写每日晨报 / 竞品周报，自动翻页最多 100 条）
-node scripts/feedwe.mjs digest [--hours 24] [--group AI资讯] [--platform WECHAT,X,XIAOHONGSHU] [--max 50]
+# 2. 一键打包最近 N 小时跨平台资料包（含北京时间窗口与各平台条数统计，自动翻页最多 100 条）
+node scripts/feedwe.mjs digest [--hours 24] [--group AI资讯] [--platform WECHAT,X,XIAOHONGSHU] [--source-name 账号名] [--max 50] [--max-snippet 400]
 
-# 3. 拉取最新跨平台内容（JSON 输出）
-node scripts/feedwe.mjs latest [--hours 24] [--group AI资讯] [--limit 20]
+# 3. 拉取最新跨平台内容（JSON 输出，支持直接按 --source-name 模糊匹配账号名）
+node scripts/feedwe.mjs latest [--hours 24] [--group AI资讯] [--source-name 账号名] [--limit 20]
 
 # 4. 按关键词检索全网已监控内容的标题、摘要与正文
 node scripts/feedwe.mjs search "关键词" [--hours 72] [--platform WECHAT,X] [--limit 20]
 
-# 5. 按需拉取单篇微信公众号完整正文（自动将 HTML 转为干净纯文本，节省 Token）
+# 5. 按需拉取单篇或批量（最多 5 篇）微信公众号完整正文（HTML 自动转干净纯文本省 Token）
 node scripts/feedwe.mjs article --id ARTICLE_ID [--max-chars 12000]
+node scripts/feedwe.mjs article --ids ID1,ID2,ID3 [--max-chars 16000]
 ```
 
 ### 无 Node.js 环境时的纯 `curl` 备选

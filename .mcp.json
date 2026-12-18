@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "feedwe": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "feedwe-mcp-server"
+      ],
+      "env": {
+        "FEEDWE_API_KEY": "${FEEDWE_API_KEY}"
+      }
+    }
+  }
+}

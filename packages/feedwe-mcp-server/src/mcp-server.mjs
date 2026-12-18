@@ -2,7 +2,7 @@ import { FeedWeApiError, FeedWeClient, SUPPORTED_PLATFORMS } from './feedwe-clie
 
 export const SERVER_INFO = {
   name: 'feedwe-mcp-server',
-  version: '0.1.0',
+  version: '0.2.0',
 };
 
 const SUPPORTED_PROTOCOL_VERSIONS = [
@@ -65,6 +65,10 @@ export const TOOL_DEFINITIONS = [
         sourceId: {
           type: 'string',
           description: '可选，按来源 sourceId 筛选（多个用逗号分隔，可先从 list_sources 获取）。',
+        },
+        sourceName: {
+          type: 'string',
+          description: '可选，直接按监控账号名称模糊匹配（如 "机器之心" 或 "OpenAI,机器之心"），无需先查 sourceId。',
         },
         q: {
           type: 'string',
@@ -140,7 +144,7 @@ export const TOOL_DEFINITIONS = [
   {
     name: 'get_wechat_article_detail',
     description:
-      '按需拉取单篇微信公众号文章的完整正文。默认自动将 HTML 转为干净纯文本以便 AI 总结；需要原始清洗后 HTML 时可传 format="html"。Fetch full text of a monitored WeChat Official Account article.',
+      '按需拉取单篇或多篇（最多 5 篇）微信公众号文章的完整正文。默认自动将 HTML 转为干净纯文本以便 AI 总结；需要原始清洗后 HTML 时可传 format="html"。Fetch full text of one or up to 5 monitored WeChat Official Account articles.',
     annotations: {
       title: 'Get WeChat Article Full Text',
       readOnlyHint: true,
@@ -153,7 +157,13 @@ export const TOOL_DEFINITIONS = [
       properties: {
         id: {
           type: 'string',
-          description: '文章 ID（从 get_latest_contents 或 search_contents 返回的 item.id 获取）。',
+          description: '单篇文章 ID（从 get_latest_contents 或 search_contents 返回的 item.id 获取）。',
+        },
+        ids: {
+          type: 'array',
+          items: { type: 'string' },
+          maxItems: 5,
+          description: '可选，批量精读多篇公众号文章 ID 列表（最多 5 篇，自动均分 maxChars 预算）。',
         },
         url: {
           type: 'string',
@@ -204,6 +214,10 @@ export const TOOL_DEFINITIONS = [
           type: 'string',
           description: '可选，按订阅分组筛选。',
         },
+        sourceName: {
+          type: 'string',
+          description: '可选，按监控账号名称模糊筛选（多个用逗号分隔）。',
+        },
         maxItems: {
           type: 'integer',
           minimum: 1,
@@ -211,7 +225,30 @@ export const TOOL_DEFINITIONS = [
           default: 50,
           description: '最多收录条数，默认 50，最大 100。',
         },
+        maxSnippetChars: {
+          type: 'integer',
+          minimum: 100,
+          maximum: 2000,
+          default: 320,
+          description: '每条摘要最大保留字符数，默认 320；需要保留小红书/微博/X长帖细节时可调大至 800~2000。',
+        },
       },
+    },
+  },
+  {
+    name: 'check_connection',
+    description:
+      '检查 FeedWe API Key 连通性并汇总当前账号在各平台的活跃监控源数量与分组；若未配置密钥，返回免费试用注册引导。Check FeedWe connection health, platform breakdown, or onboarding guide.',
+    annotations: {
+      title: 'Check FeedWe Connection & Sources Summary',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+    inputSchema: {
+      type: 'object',
+      properties: {},
     },
   },
 ];
@@ -285,6 +322,7 @@ export function createFeedweMcpHandler(options = {}) {
             platform: args.platform,
             group: args.group,
             sourceId: args.sourceId,
+            sourceName: args.sourceName,
             q: args.q,
             since: args.since,
             hours: args.hours,
@@ -311,6 +349,7 @@ export function createFeedweMcpHandler(options = {}) {
         case 'get_wechat_article_detail': {
           const data = await client.getWechatArticleDetail({
             id: args.id,
+            ids: args.ids,
             url: args.url,
             format: args.format === 'html' ? 'html' : 'text',
             maxChars: args.maxChars,
@@ -322,9 +361,15 @@ export function createFeedweMcpHandler(options = {}) {
             hours: args.hours,
             platform: args.platform,
             group: args.group,
+            sourceName: args.sourceName,
             maxItems: args.maxItems,
+            maxSnippetChars: args.maxSnippetChars,
           });
           return toolSuccess(bundle.markdown);
+        }
+        case 'check_connection': {
+          const status = await client.checkConnection();
+          return toolSuccess(JSON.stringify(status, null, 2));
         }
         default:
           return toolError(`未知工具: ${name}`);
@@ -437,6 +482,8 @@ export function createFeedweMcpHandler(options = {}) {
       }
       case 'prompts/list':
         return jsonRpcResult(id, { prompts: PROMPT_DEFINITIONS });
+      case 'resources/list':
+        return jsonRpcResult(id, { resources: [] });
       case 'prompts/get': {
         const promptName = params?.name;
         if (!promptName || typeof promptName !== 'string') {

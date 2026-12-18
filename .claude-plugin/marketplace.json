@@ -1,0 +1,15 @@
+{
+  "name": "feedwe-marketplace",
+  "owner": {
+    "name": "FeedWe",
+    "url": "https://feedwe.top"
+  },
+  "plugins": [
+    {
+      "name": "feedwe",
+      "source": "./",
+      "description": "FeedWe 公众号/小红书/抖音/微博/Twitter/视频号全网内容实时监控 (Agent Skill + MCP Server)",
+      "version": "1.1.0"
+    }
+  ]
+}
