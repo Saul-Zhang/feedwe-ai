@@ -1,20 +1,23 @@
 {
-  "name": "feedwe-plugin",
-  "version": "1.1.0",
-  "displayName": "FeedWe 公众号/小红书/抖音/微博/Twitter/视频号全网内容实时监控",
-  "description": "FeedWe 官方插件：同时内置 Agent Skill（SKILL.md）与只读 MCP Server，支持 AI 实时查询微信公众号（含长文精读）、小红书、抖音、微博、Twitter/X、微信视频号等全网监控内容，一键生成每日晨报与竞品追踪。",
-  "author": "FeedWe",
-  "homepage": "https://feedwe.top/ai",
-  "repository": "https://github.com/Saul-Zhang/feedwe-ai",
-  "license": "MIT",
-  "keywords": [
-    "feedwe",
-    "mcp",
-    "wechat",
-    "xiaohongshu",
-    "douyin",
-    "weibo",
-    "twitter",
-    "daily-briefing"
-  ]
+    "name":  "feedwe-plugin",
+    "version":  "1.1.0",
+    "displayName":  "FeedWe 公众号/小红书/抖音/微博/Twitter/视频号全网内容实时监控",
+    "description":  "FeedWe 官方插件：同时内置 Agent Skill（SKILL.md）与只读 MCP Server，支持 AI 实时查询微信公众号（含长文精读）、小红书、抖音、微博、Twitter/X、微信视频号等全网监控内容，一键生成每日晨报与竞品追踪。",
+    "author":  {
+                   "name":  "FeedWe",
+                   "url":  "https://feedwe.top"
+               },
+    "homepage":  "https://feedwe.top/ai",
+    "repository":  "https://github.com/Saul-Zhang/feedwe-ai",
+    "license":  "MIT",
+    "keywords":  [
+                     "feedwe",
+                     "mcp",
+                     "wechat",
+                     "xiaohongshu",
+                     "douyin",
+                     "weibo",
+                     "twitter",
+                     "daily-briefing"
+                 ]
 }
